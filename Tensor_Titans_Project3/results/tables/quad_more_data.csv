@@ -1,0 +1,4 @@
+op,train_frac,method wd,mean_time_s baseline,mean_time_s grokfast,median_step baseline,median_step grokfast,n_grok baseline,n_grok grokfast,step_speedup,time_speedup
+quad,0.4,1.0,,,inf,inf,0,0,,
+quad,0.6,1.0,,,inf,inf,0,0,,
+quad,0.8,1.0,58.8,35.28,10600.0,5600.0,3,3,1.89,1.67
