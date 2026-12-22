@@ -1,4 +1,3 @@
-
 # Second Implementation (Gurjeet Kaur)
 
 A separate implementation of the grokking and Grokfast
@@ -44,7 +43,7 @@ baseline comparisons, and validation of the main findings.
 
 ## Files
 
-- `notebook377fe87737 (2).ipynb`: Complete implementation with executed outputs.
+- `grokfast_replication.ipynb`: Complete implementation with executed outputs.
 - `grokfast_research.zip`: Experimental results containing 259 individual run records, 23 CSV tables, 18 figures, configuration manifests, and environment metadata.
 
 ## How to Run
@@ -69,4 +68,3 @@ all experimental results as `grokfast_research.zip`.
 
 Gurjeet Kaur (gk2845)  
 New York University
-EOF
