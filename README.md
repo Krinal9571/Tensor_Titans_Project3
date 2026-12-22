@@ -10,10 +10,11 @@ A controlled study of **grokking** on modular arithmetic (mod 97) with a small t
 
 ## Key findings
 
-1. **Default hyperparameters** (lr 1e-3, Grokfast alpha 0.98, lambda 2): Grokfast helps only when the baseline is already slow (20% data, weight decay 0.1 and 0.01) and is slower in the fast regimes (e.g. weight decay 1.0).
+1. **Default hyperparameters** (lr 1e-3, Grokfast alpha 0.98, lambda 2): Grokfast helps only when the baseline is already slow (20% data and, less reliably, low weight decay) and is slower in the fast regimes (e.g. weight decay 1.0).
 2. **Tuned hyperparameters** (each method tuned separately; best lr is 1e-2 for both): the baseline becomes roughly 5-10x faster than with the default learning rate, and Grokfast is slower than the tuned baseline in almost every setting. In our main runs the one exception was **zero weight decay** (Grokfast grokked in 3 of 3 seeds, the baseline in 1 of 3), but the independent replication reversed this, so it is not established.
 3. Grokfast adds per-step overhead (about 10%), so its wall-clock speedups are lower than its step speedups.
-4. On the symmetric task a^2 + ab + b^2, neither method groks at 40% training data. The model memorizes, and its validation accuracy comes almost entirely from validation pairs whose mirror pair (b, a) is in the training set.
+4. Two additional implementations (259 and 54 runs, see below) agree that Grokfast's speedup is setting-dependent. The 259-run replication also confirms that tuning the baseline matters more than Grokfast, but several smaller effects differ between implementations.
+5. On the symmetric task a^2 + ab + b^2, neither method reaches the grokking threshold at 40% training data. At default settings the early mirror probe shows that validation accuracy comes largely from pairs whose mirror (b, a) is in the training set; tuned runs generalize further beyond the mirror pairs.
 
 Median steps to reach 95% validation accuracy (3 seeds per setting, 5 for the 20%-data, base-setting and weight-decay-0.1 rows; `inf` = not within the step limit):
 
@@ -45,7 +46,7 @@ All tables are in [`results/tables/`](results/tables) and all plots in [`results
 │   ├── figures/                   # plots produced by the notebook
 │   └── tables/                    # summary tables (CSV) and tuning tables (TXT)
 ├── replication/                   # second implementation (Gurjeet Kaur, Kaggle T4)
-│   ├── notebook377fe87737 (2).ipynb  # executed notebook, all 259 runs
+│   ├── grokfast_replication.ipynb    # executed notebook, all 259 runs
 │   └── grokfast_research.zip      # per-run JSON, CSV tables, plots, manifests, environment metadata
 └── replication2/                  # third implementation (Saakshi Narayan, Colab T4)
     ├── grokking_project_v2.ipynb  # executed batched notebook, 54 runs
