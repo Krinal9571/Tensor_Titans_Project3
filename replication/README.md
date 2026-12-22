@@ -1,4 +1,4 @@
-cat > replication/README.md <<'EOF'
+
 # Second Implementation (Gurjeet Kaur)
 
 A separate implementation of the grokking and Grokfast
