@@ -11,7 +11,7 @@ A controlled study of **grokking** on modular arithmetic (mod 97) with a small t
 ## Key findings
 
 1. **Default hyperparameters** (lr 1e-3, Grokfast alpha 0.98, lambda 2): Grokfast helps only when the baseline is already slow (20% data, weight decay 0.1 and 0.01) and is slower in the fast regimes (e.g. weight decay 1.0).
-2. **Tuned hyperparameters** (each method tuned separately; best lr is 1e-2 for both): the baseline becomes roughly 5-10x faster than with the default learning rate, and Grokfast is slower than the tuned baseline in almost every setting. The exception is **zero weight decay**, where Grokfast grokked in 3 of 3 seeds and the baseline in 1 of 3.
+2. **Tuned hyperparameters** (each method tuned separately; best lr is 1e-2 for both): the baseline becomes roughly 5-10x faster than with the default learning rate, and Grokfast is slower than the tuned baseline in almost every setting. In our main runs the one exception was **zero weight decay** (Grokfast grokked in 3 of 3 seeds, the baseline in 1 of 3), but the independent replication reversed this, so it is not established.
 3. Grokfast adds per-step overhead (about 10%), so its wall-clock speedups are lower than its step speedups.
 4. On the symmetric task a^2 + ab + b^2, neither method groks at 40% training data. The model memorizes, and its validation accuracy comes almost entirely from validation pairs whose mirror pair (b, a) is in the training set.
 
@@ -41,10 +41,19 @@ All tables are in [`results/tables/`](results/tables) and all plots in [`results
 ├── requirements.txt
 ├── notebooks/
 │   └── grokfast_main.ipynb        # full pipeline, executed, with all outputs
-└── results/
-    ├── figures/                   # plots produced by the notebook
-    └── tables/                    # summary tables (CSV) and tuning tables (TXT)
+├── results/
+│   ├── figures/                   # plots produced by the notebook
+│   └── tables/                    # summary tables (CSV) and tuning tables (TXT)
+├── replication/                   # second implementation (Gurjeet Kaur, Kaggle T4)
+│   ├── notebook377fe87737 (2).ipynb  # executed notebook, all 259 runs
+│   └── grokfast_research.zip      # per-run JSON, CSV tables, plots, manifests, environment metadata
+└── replication2/                  # third implementation (Saakshi Narayan, Colab T4)
+    ├── grokking_project_v2.ipynb  # executed batched notebook, 54 runs
+    ├── README.md                  # setup and how to run
+    └── E6_weight_norm.png         # weight-norm figure (report Appendix A)
 ```
+
+**Independent implementations.** `replication/` is a separate re-implementation of the same pipeline (same model and 95% criterion, tuned independently; 259 runs), used as a check against bugs and implementation details. `replication2/` is a third implementation with a different setup (1-layer transformer without LayerNorm, all runs of an experiment trained as one batched model, default hyperparameters, 99% criterion; 54 runs) that adds weight-norm measurements and an asymmetric-task check. See Section 4.6 of the report for how the three compare.
 
 `notebooks/grokfast_main.ipynb` contains everything: data generation, model, training loop, Grokfast, tuning, all sweeps, analysis and plots. The notebook is executed, so every result can be inspected without rerunning it.
 
@@ -103,7 +112,7 @@ Google Colab, one NVIDIA Tesla T4. Individual runs take seconds to a few minutes
 
 ## Acknowledgments
 
-An AI coding assistant (Claude, Anthropic) was used to help write parts of the notebook code and the report draft, as allowed by the course policy. The team reviewed the code and verified the results.
+An AI coding assistant (Claude, Anthropic) was used to help write parts of the notebook code and the report draft, and ChatGPT assisted with reconstruction of the second implementation and report editing, as allowed by the course policy. The team reviewed the code and verified the results.
 
 ## References
 
