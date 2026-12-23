@@ -51,7 +51,7 @@ All tables are in [`results/tables/`](results/tables) and all plots in [`results
 └── replication2/                  # third implementation (Saakshi Narayan, Colab T4)
     ├── grokking_project_v2.ipynb  # executed batched notebook, 54 runs
     ├── README.md                  # setup and how to run
-    └── E6_weight_norm.png         # weight-norm figure (report Appendix A)
+    └── E6_weight_norm.png         # weight-norm figure (report Figure 5)
 ```
 
 **Independent implementations.** `replication/` is a separate re-implementation of the same pipeline (same model and 95% criterion, tuned independently; 259 runs), used as a check against bugs and implementation details. `replication2/` is a third implementation with a different setup (1-layer transformer without LayerNorm, all runs of an experiment trained as one batched model, default hyperparameters, 99% criterion; 54 runs) that adds weight-norm measurements and an asymmetric-task check. See Section 4.6 of the report for how the three compare.
